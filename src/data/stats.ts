@@ -39,49 +39,49 @@ export type ChannelStats = {
 };
 
 export const stats: ChannelStats = {
-  "subscribers": 34000,
-  "totalViews": 20357607,
+  "subscribers": 34400,
+  "totalViews": 20820556,
   "videoCount": 360,
   "monthlyViews": 0,
-  "growth12mPct": 7427.3,
+  "growth12mPct": 7218.5,
   "watchTimeHours": 0,
-  "avgViewsPerVideo": 77835,
-  "recentAvgViews": 1834,
-  "uploadsPerMonth": 5.7,
+  "avgViewsPerVideo": 79836,
+  "recentAvgViews": 1935,
+  "uploadsPerMonth": 5.3,
   "avgDurationMinutes": 4,
   "avgDurationReels": 48,
   "avgDurationVideos": 672,
-  "engagementRatePct": 2.04,
+  "engagementRatePct": 2,
   "topVideos": [
     {
       "title": "La Sedia Ergonomica DEFINITIVA? 😴 Recensione Hbada E3 Pro",
       "url": "https://www.youtube.com/watch?v=k7ymCx0iqQY",
-      "views": 123872
+      "views": 124020
     },
     {
       "title": "ADDIO LADRI Telecamera che NON si SCARICA MAI! 4G + WiFi + IA - Registrazione 7/24 ore",
       "url": "https://www.youtube.com/watch?v=CprOEynUTaQ",
-      "views": 95002
+      "views": 95010
     },
     {
       "title": "❌ Raspberry Pi ADDIO? Arduino UNO Q con LINUX costa solo 44€! impossibile 😱",
       "url": "https://www.youtube.com/watch?v=VjV9N_F22MY",
-      "views": 34336
+      "views": 34891
     },
     {
       "title": "💣I 10 MIGLIORI PROGETTI ESP32 del 2025! 🚀",
       "url": "https://www.youtube.com/watch?v=A7Ou_TAT00s",
-      "views": 27546
+      "views": 28526
     },
     {
       "title": "ADDIO Alexa! Ho costruito il mio Assistente AI con ESP32 🚀 - PARTE 1",
       "url": "https://www.youtube.com/watch?v=nHq7fxmyhAo",
-      "views": 26375
+      "views": 27229
     },
     {
       "title": "DA NAPOLI A ROMA IN BICI ELETTRICA : La Sfida su Due Ruote! [PARTE 1]",
       "url": "https://www.youtube.com/watch?v=q_G7ZzVIxtc",
-      "views": 14499
+      "views": 14913
     }
   ],
   "avatarUrl": "https://yt3.ggpht.com/ytc/AIdro_mLbavdK-jYX6Q-PKeU4nIcEOqMrFlHX7MA-XSkia9rEKQ=s800-c-k-c0x00ffffff-no-rj",
