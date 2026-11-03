@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { LanguageProvider } from "@/lib/i18n/LanguageContext";
+import { Providers } from "@/components/providers";
 import { siteUrl } from "@/lib/config";
+import { en } from "@/locales/en";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,19 +15,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const title = "MediaKit • Giovanni Mannara (INGEIMAKS)";
-const description =
-  "MediaKit professionale di Giovanni Mannara, creatore di INGEIMAKS: bio, progetti, contatti e assets.";
+const title = en.meta.title;
+const description = en.meta.description;
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Giovanni Mannara",
   alternateName: "Ingeimaks",
-  jobTitle: "Content Creator & Tech Enthusiast",
+  jobTitle: "Tech content creator",
   email: "info@ingeimaks.it",
   sameAs: [
-    "https://youtube.com/ingeimaks",
+    "https://youtube.com/@ingeimaks",
     "https://instagram.com/ingeimaks",
     "https://facebook.com/ingeimaks",
     "https://tiktok.com/@ingeimaks",
@@ -44,8 +43,9 @@ export const metadata: Metadata = {
     description,
     url: siteUrl,
     type: "website",
-    locale: "it_IT",
-    siteName: "INGEIMAKS MediaKit",
+    locale: "en_US",
+    alternateLocale: ["it_IT"],
+    siteName: "INGEIMAKS Media Kit",
   },
   twitter: {
     card: "summary",
@@ -63,15 +63,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <LanguageProvider>{children}</LanguageProvider>
-        </ThemeProvider>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

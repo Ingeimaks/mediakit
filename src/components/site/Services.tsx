@@ -1,97 +1,45 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { cn } from "@/lib/utils";
-import { fadeInUp } from "@/lib/anim";
+import { Reveal, SectionHeading } from "./primitives";
 
 export function Services() {
   const { t } = useLanguage();
 
-  const services = [
-    {
-      title: t.services.review.title,
-      desc: t.services.review.desc,
-      subject: "Collaborazione+Recensione+Prodotto",
-    },
-    {
-      title: t.services.sponsored.title,
-      desc: t.services.sponsored.desc,
-      subject: "Collaborazione+Video+Sponsorizzato",
-      highlight: true,
-    },
-    {
-      title: t.services.shorts.title,
-      desc: t.services.shorts.desc,
-      subject: "Collaborazione+Shorts+%26+Reels",
-    },
-  ];
-
   return (
-    <motion.section
-      id="servizi"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={fadeInUp}
-      className="relative bg-gradient-to-br from-muted/50 via-background to-muted/50 p-8 md:p-12 rounded-[2rem] border border-border/50 overflow-hidden mx-6 md:mx-12"
-    >
-      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl -z-10" />
+    <section id="formats" className="section">
+      <SectionHeading eyebrow={t.formats.eyebrow} title={t.formats.title} subtitle={t.formats.subtitle} />
 
-      <div className="text-center space-y-4 mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-          {t.services.title}
-        </h2>
-        <p className="text-muted-foreground text-lg">
-          {t.services.subtitle}
-        </p>
-      </div>
-
-      <div className="grid md:grid-cols-3 gap-8">
-        {services.map((service, idx) => (
-          <Card
-            key={idx}
-            className={cn(
-              "bg-background/80 backdrop-blur transition-all duration-300 hover:-translate-y-2 hover:shadow-xl flex flex-col",
-              service.highlight
-                ? "border-primary shadow-lg shadow-primary/10 scale-105 z-10"
-                : "border-border"
-            )}
-          >
-            <CardHeader>
-              <div className="flex justify-between items-start mb-2">
-                <CardTitle className={service.highlight ? "text-primary text-xl" : "text-xl"}>
-                  {service.title}
-                </CardTitle>
+      <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border bg-border md:grid-cols-3">
+        {t.formats.items.map((item, i) => (
+          <li key={item.key} className="bg-card">
+            <Reveal delay={i * 0.06} className="flex h-full flex-col p-7">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                {i === 0 && (
+                  <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary">
+                    {t.formats.flagship}
+                  </span>
+                )}
               </div>
-            </CardHeader>
-            <CardContent className="flex-1">
-              <p className="text-muted-foreground leading-relaxed">
-                {service.desc}
-              </p>
-            </CardContent>
-            <CardFooter>
-              <Button asChild variant={service.highlight ? "default" : "outline"} className="w-full gap-2">
-                <Link href={`mailto:info@ingeimaks.it?subject=${service.subject}`}>
-                  <Mail className="h-4 w-4" />
-                  {t.services.cta}
-                </Link>
-              </Button>
-            </CardFooter>
-          </Card>
+              <h3 className="mt-6 text-lg font-semibold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.desc}</p>
+            </Reveal>
+          </li>
         ))}
-      </div>
-    </motion.section>
+      </ol>
+
+      <Reveal className="no-print mt-8">
+        <Button asChild size="lg" className="h-11 rounded-full px-6">
+          <Link href={`mailto:info@ingeimaks.it?subject=${encodeURIComponent(t.formats.subject)}`}>
+            {t.formats.cta}
+            <ArrowRight />
+          </Link>
+        </Button>
+      </Reveal>
+    </section>
   );
 }

@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { getAssetPath } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { fadeInUp } from "@/lib/anim";
-import Image from "next/image";
+import { Reveal, SectionHeading } from "./primitives";
 
 type Brand = {
   name: string;
@@ -49,51 +48,36 @@ export function Brands() {
   const { t } = useLanguage();
 
   return (
-    <motion.section
-      id="collaborazioni"
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={fadeInUp}
-      className="space-y-8 px-6 md:px-12"
-    >
-      <div className="text-center space-y-4">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-          {t.brands.title}
-        </h2>
-        <p className="text-muted-foreground text-lg">
-          {t.brands.subtitle}
-        </p>
-      </div>
+    <section id="partners" className="section !pt-0">
+      <SectionHeading eyebrow={t.partners.eyebrow} title={t.partners.title} align="center" />
 
-      <div className="flex flex-wrap justify-center gap-8 md:gap-12">
-        {brands.map((brand) => (
-          <Link
-            key={brand.name}
-            href={`https://${brand.domain}`}
-            target="_blank"
-            className="group flex flex-col items-center justify-center gap-3 h-28 w-32 md:h-32 md:w-40 bg-white dark:bg-muted/30 rounded-lg border border-border/50 p-4 transition-all duration-300 hover:shadow-lg hover:border-primary/50 hover:scale-105"
-            title={brand.name}
-          >
-            <div className="relative h-12 w-full md:h-14">
-              <Image
-                src={getAssetPath(`brands/${brand.logo}`)}
-                alt={brand.name}
-                fill
-                unoptimized
-                className="object-contain transition-all duration-500"
-                onError={(e) => {
-                  const target = e.currentTarget as HTMLImageElement;
-                  target.style.display = "none";
-                }}
-              />
-            </div>
-            <span className="text-xs md:text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors text-center">
-              {brand.name}
-            </span>
-          </Link>
-        ))}
-      </div>
-    </motion.section>
+      {/* Un riquadro bianco per brand, in entrambi i temi: i loghi originali sono pensati per fondo chiaro. */}
+      <Reveal className="mt-10">
+        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+          {brands.map((brand) => (
+            <li key={brand.name}>
+              <Link
+                href={`https://${brand.domain}`}
+                target="_blank"
+                rel="noopener"
+                className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md dark:border-white/10"
+              >
+                <span className="relative h-[55%] w-full">
+                  <Image
+                    src={getAssetPath(`brands/${brand.logo}`)}
+                    alt=""
+                    fill
+                    unoptimized
+                    sizes="140px"
+                    className="object-contain"
+                  />
+                </span>
+                <span className="truncate text-center text-[11px] font-medium text-slate-500 sm:text-xs">{brand.name}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </section>
   );
 }

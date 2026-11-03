@@ -1,135 +1,111 @@
 "use client";
 
-import * as React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { Download, Youtube } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { stats } from "@/data/stats";
-import { getAssetPath } from "@/lib/utils";
+import { platforms, totalReach } from "@/data/reach";
+import { fill, formatNumber } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { fadeInUp, staggerContainer } from "@/lib/anim";
+
+// three.js viene caricato solo nel browser, dopo il resto della pagina.
+const PcbScene = dynamic(() => import("./PcbScene"), { ssr: false });
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const { scrollY } = useScroll();
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
-  const scale = useTransform(scrollY, [0, 300], [1, 0.9]);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const kpis = [
+    { value: formatNumber(totalReach, language), label: fill(t.hero.kpiReach, { count: platforms.length }) },
+    { value: formatNumber(stats.totalViews, language), label: t.hero.kpiViews },
+    { value: formatNumber(stats.subscribers, language), label: t.hero.kpiSubs },
+  ];
 
   return (
-    <motion.section
-      style={{ opacity, scale }}
-      className="relative flex flex-col items-center text-center space-y-8 py-20 md:py-32 overflow-hidden px-6 md:px-12"
-    >
-      {/* Blob decorativi statici (nessuna animazione infinita, meno carico GPU) */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px] -z-10" />
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px] -z-10" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] -z-10" />
+    <section id="top" className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="bg-grid absolute inset-0 -z-10 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
+      />
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl content-center items-center gap-6 px-4 pt-24 pb-12 sm:px-6 lg:grid-cols-2 lg:gap-0 lg:px-8 lg:pt-24">
+        <div className="max-w-xl">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease }}
+            className="eyebrow"
+          >
+            {fill(t.hero.eyebrow, { year: stats.updatedAt.slice(0, 4) })}
+          </motion.p>
 
-      <motion.div
-        initial={{ scale: 0, rotate: -180 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{
-          type: "spring",
-          stiffness: 260,
-          damping: 20,
-          duration: 1.5,
-        }}
-        className="relative"
-      >
-        <div className="absolute -inset-1 rounded-full bg-black blur-md opacity-50"></div>
-        <Avatar className="h-32 w-32 md:h-48 md:w-48 border-4 border-background relative shadow-2xl">
-          <AvatarImage
-            src={
-              stats.avatarUrl.startsWith("http")
-                ? stats.avatarUrl
-                : getAssetPath(stats.avatarUrl)
-            }
-            alt="Giovanni Mannara"
-            className="object-cover"
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.06, ease }}
+            className="mt-5 text-5xl font-semibold tracking-[-0.04em] sm:text-6xl xl:text-7xl"
+          >
+            <span className="text-gradient">Giovanni Mannara</span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease }}
+            className="mt-6 max-w-lg text-xl text-muted-foreground text-pretty md:text-2xl"
+          >
+            <span className="block font-medium text-foreground">{t.hero.role}</span>
+            {t.hero.tagline}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.18, ease }}
+            className="no-print mt-9 flex flex-wrap gap-3"
+          >
+            <Button asChild size="lg" className="h-11 rounded-full px-6 text-base">
+              <Link href="#contact">
+                {t.common.workWithMe}
+                <ArrowRight />
+              </Link>
+            </Button>
+            <Button size="lg" variant="outline" className="h-11 rounded-full px-6 text-base" onClick={() => window.print()}>
+              <Download />
+              {t.common.downloadPdf}
+            </Button>
+          </motion.div>
+
+          <motion.dl
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.24, ease }}
+            className="mt-12 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-3"
+          >
+            {kpis.map((kpi) => (
+              <div key={kpi.label} className="flex flex-col-reverse">
+                <dt className="mt-1 text-sm text-muted-foreground">{kpi.label}</dt>
+                <dd className="text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">{kpi.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.15, ease }}
+          className="relative mx-auto aspect-square w-full max-w-[560px] lg:max-w-none"
+        >
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[radial-gradient(closest-side,color-mix(in_oklch,var(--primary)_18%,transparent),transparent)]"
           />
-          <AvatarFallback className="text-4xl md:text-6xl font-bold bg-muted">
-            GM
-          </AvatarFallback>
-        </Avatar>
-      </motion.div>
-
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer}
-        className="space-y-4 max-w-3xl"
-      >
-        <motion.h1
-          variants={fadeInUp}
-          className="text-5xl md:text-7xl font-extrabold tracking-tighter bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent bg-[300%] animate-gradient pb-2"
-        >
-          Giovanni Mannara
-        </motion.h1>
-        <motion.p
-          variants={fadeInUp}
-          className="text-xl md:text-3xl text-muted-foreground font-light"
-        >
-          {t.hero.role} •{" "}
-          <span className="text-primary font-semibold">Ingeimaks</span>
-        </motion.p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.5, duration: 0.6 }}
-        className="flex flex-wrap justify-center gap-3"
-      >
-        {[t.tags.electronics, t.tags.programming, t.tags.diy, t.tags.techReviews].map(
-          (tag) => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              className="px-4 py-1.5 text-sm md:text-base hover:bg-primary hover:text-primary-foreground transition-colors cursor-default"
-            >
-              {tag}
-            </Badge>
-          )
-        )}
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7, duration: 0.6 }}
-        className="flex flex-col sm:flex-row gap-4 pt-6 w-full sm:w-auto"
-      >
-        <Button
-          asChild
-          size="lg"
-          className="rounded-full text-lg h-12 px-8 shadow-lg shadow-primary/25 hover:shadow-primary/50 transition-all hover:-translate-y-1"
-        >
-          <Link href="mailto:info@ingeimaks.it">{t.common.contactMe}</Link>
-        </Button>
-        <Button
-          asChild
-          variant="outline"
-          size="lg"
-          className="rounded-full text-lg h-12 px-8 border-2 hover:bg-accent/50 transition-all hover:-translate-y-1"
-        >
-          <Link href="https://youtube.com/ingeimaks" target="_blank">
-            <Youtube className="mr-2 h-5 w-5 text-red-600" />
-            {t.common.youtubeChannel}
-          </Link>
-        </Button>
-        <Button
-          variant="outline"
-          size="lg"
-          className="rounded-full text-lg h-12 px-8 border-2 hover:bg-accent/50 transition-all hover:-translate-y-1"
-          onClick={() => window.print()}
-        >
-          <Download className="mr-2 h-5 w-5" />
-          {t.common.downloadPdf}
-        </Button>
-      </motion.div>
-    </motion.section>
+          <PcbScene label={t.hero.sceneLabel} year={stats.updatedAt.slice(0, 4)} />
+        </motion.div>
+      </div>
+    </section>
   );
 }

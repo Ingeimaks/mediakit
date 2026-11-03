@@ -8,3 +8,6 @@ export const siteUrl = "https://ingeimaks.github.io/mediakit/";
 
 // Prefisso basePath usato in produzione (export statico su GitHub Pages).
 export const basePath = `/${repoName}`;
+
+// Data dell'ultima revisione di Privacy Policy e Termini (aggiornarla quando cambiano i testi).
+export const legalUpdatedAt = "2026-11-03";

@@ -7,11 +7,16 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { legalUpdatedAt } from "@/lib/config";
+import { formatDate } from "@/lib/utils";
 
 export default function TermsAndConditions() {
   const { t, language } = useLanguage();
-  const dateOptions: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
-  const formattedDate = new Date().toLocaleDateString(language === 'it' ? 'it-IT' : 'en-US', dateOptions);
+  const formattedDate = formatDate(legalUpdatedAt, language);
+
+  React.useEffect(() => {
+    document.title = `${t.termsPage.title} · INGEIMAKS`;
+  }, [t]);
 
   return (
     <div className="container mx-auto py-12 px-4 max-w-4xl">

@@ -1,0 +1,5 @@
+{
+  "_comment": "Preferenze sui video mostrati nel media kit. hidden: ID YouTube da non mostrare mai (sedia, telecamera). featured: ID del video in evidenza nella card Evergreen. Lette sia dal sito sia da scripts/update-stats.mjs.",
+  "hidden": ["k7ymCx0iqQY", "CprOEynUTaQ"],
+  "featured": "PJ5_F4s-FwY"
+}

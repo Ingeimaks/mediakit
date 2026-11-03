@@ -108,7 +108,10 @@ async function scrapeInstagram(url) {
   try {
     console.log(`[scraper] Fetching Instagram: ${url}`);
     const text = await fetchText(url);
-    // Try meta description first
+    // Numero esatto, se presente nei dati della pagina (la meta description è arrotondata, es. "28K").
+    const exact = text.match(/"follower_count":\s*(\d+)/);
+    if (exact) return Number(exact[1]);
+    // Fallback: meta description
     let match = text.match(/<meta content="([^\"]+)" name="description"/i);
     if (match) {
       const content = match[1];
@@ -259,7 +262,8 @@ async function getUploadsVideoIds(uploadsPlaylistId, cutoffMonths = 36) {
   let pageToken = undefined;
   const cutoffDate = new Date();
   cutoffDate.setMonth(cutoffDate.getMonth() - cutoffMonths);
-  while (true) {
+  let reachedCutoff = false;
+  while (!reachedCutoff) {
     const data = await yt("playlistItems", {
       part: "contentDetails",
       playlistId: uploadsPlaylistId,
@@ -267,9 +271,9 @@ async function getUploadsVideoIds(uploadsPlaylistId, cutoffMonths = 36) {
       pageToken,
     });
     for (const it of data.items || []) {
-      const publishedAt = new Date(it.contentDetails.videoPublishedAt || it.snippet.publishedAt);
+      const publishedAt = new Date(it.contentDetails.videoPublishedAt);
       if (publishedAt < cutoffDate) {
-        pageToken = undefined;
+        reachedCutoff = true;
         break;
       }
       ids.push({ id: it.contentDetails.videoId, publishedAt });
@@ -381,75 +385,79 @@ async function updateSocials(currentSocials) {
   return newSocials;
 }
 
-function computeStats(channel, videos, socials) {
+function median(arr) {
+  if (!arr.length) return 0;
+  const sorted = [...arr].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+// Video nascosti/in evidenza scelti a mano (condiviso con il sito).
+const videoPrefs = JSON.parse(await fs.readFile("src/data/video-prefs.json", "utf8"));
+const hiddenVideoIds = new Set(videoPrefs.hidden || []);
+
+// YouTube Shorts possono durare fino a 3 minuti.
+const SHORT_MAX_SECONDS = 180;
+// I video più recenti di così non hanno ancora raccolto views: esclusi dalle medie.
+const MIN_AGE_DAYS = 14;
+
+function computeStats(channel, videos, socials, featuredVideo) {
   const channelStats = channel.statistics || {};
   const snippet = channel.snippet || {};
   const now = new Date();
-  const m30 = new Date(now);
-  m30.setDate(m30.getDate() - 30);
-  const m180 = new Date(now); // 6 months
+  const m180 = new Date(now);
   m180.setDate(m180.getDate() - 180);
   const y12 = new Date(now);
   y12.setFullYear(y12.getFullYear() - 1);
-  const y24 = new Date(now);
-  y24.setFullYear(y24.getFullYear() - 2);
+  const minAge = new Date(now);
+  minAge.setDate(minAge.getDate() - MIN_AGE_DAYS);
 
-  const monthlyViews = sum(videos.filter((v) => v.publishedAt >= m30).map((v) => v.viewCount));
-  const last12Views = sum(videos.filter((v) => v.publishedAt >= y12).map((v) => v.viewCount));
-  const prev12Views = sum(videos.filter((v) => v.publishedAt < y12 && v.publishedAt >= y24).map((v) => v.viewCount));
-  const growth12mPct = prev12Views > 0 ? ((last12Views - prev12Views) / prev12Views) * 100 : 0;
-  const avgViewsPerVideo = videos.length ? Math.round(sum(videos.map((v) => v.viewCount)) / videos.length) : 0;
-  
-  // New Metrics
-  const recentVideos = videos.slice(0, 10);
-  const recentAvgViews = recentVideos.length ? Math.round(sum(recentVideos.map((v) => v.viewCount)) / recentVideos.length) : 0;
-  
-  const videosLast6Months = videos.filter(v => v.publishedAt >= m180).length;
+  const totalViews = Number(channelStats.viewCount || 0);
+  const videoCount = Number(channelStats.videoCount || 0);
+  // Media lifetime coerente con i totali del canale (views totali / video pubblicati).
+  const avgViewsPerVideo = videoCount ? Math.round(totalViews / videoCount) : 0;
+
+  const withSeconds = videos.map((v) => ({ ...v, durationSec: Math.round(parseDuration(v.duration) * 60) }));
+  const shorts = withSeconds.filter((v) => v.durationSec <= SHORT_MAX_SECONDS);
+  const longForm = withSeconds.filter((v) => v.durationSec > SHORT_MAX_SECONDS);
+
+  // Video lunghi degli ultimi 12 mesi, già "maturi".
+  const longForm12m = longForm.filter((v) => v.publishedAt >= y12 && v.publishedAt <= minAge);
+  const longFormViews12m = longForm12m.map((v) => v.viewCount);
+  const longFormAvgViews12m = longFormViews12m.length ? Math.round(sum(longFormViews12m) / longFormViews12m.length) : 0;
+  const longFormMedianViews12m = median(longFormViews12m);
+
+  const videosLast6Months = videos.filter((v) => v.publishedAt >= m180).length;
   const uploadsPerMonth = Number((videosLast6Months / 6).toFixed(1));
 
-  const totalDurationMinutes = sum(videos.map(v => parseDuration(v.duration)));
-  const avgDurationMinutes = videos.length ? Math.round(totalDurationMinutes / videos.length) : 0;
+  const avgDurationReels = shorts.length ? Math.round(sum(shorts.map((v) => v.durationSec)) / shorts.length) : 0;
+  const avgDurationVideos = longForm.length ? Math.round(sum(longForm.map((v) => v.durationSec)) / longForm.length) : 0;
 
-  // Split Reels vs Videos (90s threshold)
-  const durationSeconds = videos.map(v => {
-    const min = parseDuration(v.duration);
-    return { ...v, durationSec: min * 60 };
-  });
-
-  const reels = durationSeconds.filter(v => v.durationSec <= 90);
-  const longForm = durationSeconds.filter(v => v.durationSec > 90);
-
-  const avgDurationReels = reels.length 
-    ? Math.round(sum(reels.map(v => v.durationSec)) / reels.length) 
-    : 0;
-  
-  const avgDurationVideos = longForm.length 
-    ? Math.round(sum(longForm.map(v => v.durationSec)) / longForm.length) 
+  const engagementSample = longForm12m.length ? longForm12m : withSeconds.slice(0, 20);
+  const engagementRatePct = engagementSample.length
+    ? (sum(engagementSample.map((v) => v.likeCount + v.commentCount)) / Math.max(1, sum(engagementSample.map((v) => v.viewCount)))) * 100
     : 0;
 
-  const sample = videos.slice(0, 20);
-  const engagementRatePct = sample.length
-    ? (sum(sample.map((v) => v.likeCount + v.commentCount)) / Math.max(1, sum(sample.map((v) => v.viewCount)))) * 100
-    : 0;
-
-  const topVideos = [...longForm]
+  const ranked = longForm
+    .filter((v) => !hiddenVideoIds.has(v.id))
     .sort((a, b) => b.viewCount - a.viewCount)
-    .slice(0, 6)
-    .map((v) => ({ title: v.title, url: `https://www.youtube.com/watch?v=${v.id}`, views: v.viewCount }));
+    .slice(0, 6);
+  // Il video in evidenza resta sempre disponibile, anche se esce dalla top 6.
+  if (featuredVideo && !ranked.some((v) => v.id === featuredVideo.id)) ranked.push(featuredVideo);
+  const topVideos = ranked.map((v) => ({ title: v.title, url: `https://www.youtube.com/watch?v=${v.id}`, views: v.viewCount }));
 
   const avatarUrl = snippet.thumbnails?.high?.url || snippet.thumbnails?.medium?.url || snippet.thumbnails?.default?.url || "";
 
   return {
+    updatedAt: now.toISOString().slice(0, 10),
     subscribers: Number(channelStats.subscriberCount || 0),
-    totalViews: Number(channelStats.viewCount || 0),
-    videoCount: Number(channelStats.videoCount || 0),
-    monthlyViews: Math.round(monthlyViews),
-    growth12mPct: Number.isFinite(growth12mPct) ? Number(growth12mPct.toFixed(1)) : 0,
-    watchTimeHours: 0, // Requires OAuth
+    totalViews,
+    videoCount,
     avgViewsPerVideo,
-    recentAvgViews,
+    longFormAvgViews12m,
+    longFormMedianViews12m,
+    longFormCount12m: longForm12m.length,
     uploadsPerMonth,
-    avgDurationMinutes,
     avgDurationReels,
     avgDurationVideos,
     engagementRatePct: Number(engagementRatePct.toFixed(2)),
@@ -489,16 +497,15 @@ export type AudienceStats = {
 };
 
 export type ChannelStats = {
+  updatedAt: string;
   subscribers: number;
   totalViews: number;
   videoCount: number;
-  monthlyViews: number;
-  growth12mPct: number;
-  watchTimeHours: number;
   avgViewsPerVideo: number;
-  recentAvgViews: number;
+  longFormAvgViews12m: number;
+  longFormMedianViews12m: number;
+  longFormCount12m: number;
   uploadsPerMonth: number;
-  avgDurationMinutes: number;
   avgDurationReels: number;
   avgDurationVideos: number;
   engagementRatePct: number;
@@ -541,7 +548,13 @@ async function main() {
   const currentSocials = await getExistingSocials();
   const updatedSocials = await updateSocials(currentSocials);
 
-  const computed = computeStats(ch, vids, updatedSocials);
+  // Il video in evidenza può essere più vecchio della finestra scaricata: lo recuperiamo a parte.
+  let featuredVideo = vids.find((v) => v.id === videoPrefs.featured);
+  if (videoPrefs.featured && !featuredVideo) {
+    [featuredVideo] = await getVideosStats([{ id: videoPrefs.featured, publishedAt: undefined }]);
+  }
+
+  const computed = computeStats(ch, vids, updatedSocials, featuredVideo);
   const { socials, ...statsOnly } = computed;
 
   await fs.writeFile("src/data/stats.ts", toTsModule(statsOnly), "utf8");

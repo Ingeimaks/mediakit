@@ -19,17 +19,25 @@ Apri `http://localhost:3000/` per vedere l'app in sviluppo (in dev non c'è base
 ## Struttura
 
 - `src/app/page.tsx`: server component che compone le sezioni
-- `src/components/site/*`: sezioni del sito (header, hero, about, stats, socials, audience, portfolio, brands, services, contact, footer)
+- `src/components/site/*`: sezioni del sito (header, hero con scena 3D `PcbScene` in three.js, about, reach + numeri YouTube, audience, video, brand, formati, policy editoriale, contatti, footer)
 - `src/components/ui/*`: componenti UI stile shadcn
 - `src/data/stats.ts`: statistiche canale (generate da `scripts/update-stats.mjs`)
 - `src/data/socials.ts`: dati social (generati dallo script)
-- `src/locales/{it,en}.ts`: traduzioni
+- `src/locales/{en,it}.ts`: traduzioni (inglese lingua principale, italiano opzionale)
+- `src/data/reach.ts`: reach totale multipiattaforma calcolata da stats + socials
+- `src/data/video-prefs.json`: video da nascondere (`hidden`) e video in evidenza (`featured`), rispettati anche dallo script stats
 - `src/lib/config.ts`: fonte di verità per basePath e URL del sito
 - `src/app/globals.css`: tema personalizzato e Tailwind
 
 ## Aggiornare le statistiche
 
 Lo script `scripts/update-stats.mjs` aggiorna `src/data/stats.ts` e `src/data/socials.ts` usando la YouTube Data API e degli scraper best-effort per i social.
+
+Metriche principali:
+
+- **Media views per video**: views totali del canale ÷ video pubblicati (coerente con i totali).
+- **Media views per video lungo (12 mesi)**: solo video > 3 minuti, pubblicati negli ultimi 12 mesi e con almeno 14 giorni di vita.
+- Gli Shorts sono i video ≤ 3 minuti.
 
 ```bash
 # Richiede YOUTUBE_API_KEY in .env.local (senza chiave lo script salta e termina con successo)

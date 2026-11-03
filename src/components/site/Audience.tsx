@@ -1,117 +1,94 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
-import { Users, Globe } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { stats } from "@/data/stats";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { Reveal, SectionHeading } from "./primitives";
+
+function Ring({ value, label, color }: { value: number; label: string; color: string }) {
+  const r = 52;
+  const c = 2 * Math.PI * r;
+  return (
+    <figure className="flex flex-col items-center gap-3">
+      <div className="relative h-24 w-24 sm:h-28 sm:w-28">
+        <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden>
+          <circle cx="60" cy="60" r={r} fill="none" stroke="var(--muted)" strokeWidth="9" />
+          <motion.circle
+            cx="60"
+            cy="60"
+            r={r}
+            fill="none"
+            stroke={color}
+            strokeWidth="9"
+            strokeLinecap="round"
+            strokeDasharray={c}
+            initial={{ strokeDashoffset: c }}
+            whileInView={{ strokeDashoffset: c * (1 - value / 100) }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center text-2xl font-semibold tabular-nums">{value}%</div>
+      </div>
+      <figcaption className="text-sm text-muted-foreground">{label}</figcaption>
+    </figure>
+  );
+}
 
 export function Audience() {
   const { t } = useLanguage();
-
-  const bars = [
-    { label: t.audience.male, val: stats.audience.malePct, color: "bg-blue-500" },
-    { label: `${t.audience.age} 18-34`, val: stats.audience.age1834Pct, color: "bg-primary" },
-    { label: t.audience.interests, val: 100, color: "bg-green-500" },
-  ];
-
-  const geoRows = [
-    { c: t.common.italy, p: stats.audience.italyPct },
-    { c: t.common.switzerland, p: stats.audience.switzerlandPct },
-    { c: t.common.other, p: stats.audience.otherPct },
+  const a = stats.audience;
+  const geo = [
+    { label: t.audience.italy, value: a.italyPct },
+    { label: t.audience.switzerland, value: a.switzerlandPct },
+    { label: t.audience.other, value: a.otherPct },
   ];
 
   return (
-    <section id="audience" className="grid md:grid-cols-2 gap-8 px-6 md:px-12">
-      <motion.div
-        initial={{ opacity: 0, x: -50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <Card className="h-full">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Users className="h-6 w-6 text-primary" /> {t.audience.demographics}
-            </CardTitle>
-            <CardDescription>{t.audience.whoWatches}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-8">
-            {bars.map((item, i) => (
-              <div key={i} className="space-y-2">
-                <div className="flex justify-between text-sm font-medium">
-                  <span>{item.label}</span>
-                  <span>{item.val}%</span>
+    <section id="audience" className="section">
+      <SectionHeading eyebrow={t.audience.eyebrow} title={t.audience.title} subtitle={t.audience.subtitle} />
+
+      <Reveal className="surface mt-12 grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="flex min-w-0 justify-center gap-4 p-6 sm:gap-6 sm:p-8">
+          <Ring value={a.malePct} label={t.audience.male} color="var(--primary)" />
+          <Ring value={a.age1834Pct} label={t.audience.age} color="var(--coral)" />
+        </div>
+
+        <div className="p-8">
+          <h3 className="text-sm font-medium text-muted-foreground">{t.audience.geo}</h3>
+          <ul className="mt-5 space-y-4">
+            {geo.map((g, i) => (
+              <li key={g.label} className="space-y-1.5">
+                <div className="flex justify-between text-sm">
+                  <span>{g.label}</span>
+                  <span className="font-semibold tabular-nums">{g.value}%</span>
                 </div>
-                <div
-                  className="h-3 w-full bg-secondary rounded-full overflow-hidden"
-                  role="progressbar"
-                  aria-valuenow={item.val}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-label={item.label}
-                >
+                <div className="h-1.5 overflow-hidden rounded-full bg-muted">
                   <motion.div
                     initial={{ width: 0 }}
-                    whileInView={{ width: `${item.val}%` }}
+                    whileInView={{ width: `${g.value}%` }}
                     viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.2 * i }}
-                    className={`h-full ${item.color}`}
-                    aria-hidden
+                    transition={{ duration: 1, delay: i * 0.1 }}
+                    className="h-full rounded-full bg-primary"
                   />
                 </div>
-              </div>
+              </li>
             ))}
-          </CardContent>
-        </Card>
-      </motion.div>
+          </ul>
+        </div>
 
-      <motion.div
-        initial={{ opacity: 0, x: 50 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-      >
-        <Card className="h-full">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-2xl">
-              <Globe className="h-6 w-6 text-primary" /> {t.audience.geoDistribution}
-            </CardTitle>
-            <CardDescription>{t.audience.trafficSource}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t.audience.country}</TableHead>
-                  <TableHead className="text-right">%</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {geoRows.map((row, i) => (
-                  <TableRow key={i} className="hover:bg-muted/50">
-                    <TableCell className="font-medium text-lg">
-                      {row.c}
-                    </TableCell>
-                    <TableCell className="text-right font-bold text-lg">
-                      {row.p}%
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      </motion.div>
+        <div className="p-8">
+          <h3 className="text-sm font-medium text-muted-foreground">{t.audience.interestsTitle}</h3>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {t.audience.interests.map((item) => (
+              <li key={item} className="rounded-full bg-muted px-3 py-1 text-sm">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Reveal>
+      <p className="mt-3 text-xs text-muted-foreground">{t.audience.source}</p>
     </section>
   );
 }

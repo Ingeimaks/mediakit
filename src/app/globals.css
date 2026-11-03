@@ -4,75 +4,54 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Palette dal logo: blu/ciano dello scudo + rosso corallo della "K". */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.985 0.004 240);
+  --foreground: oklch(0.2 0.03 255);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.2 0.03 255);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.2 0.03 255);
+  --primary: oklch(0.55 0.15 235);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.95 0.01 240);
+  --secondary-foreground: oklch(0.25 0.03 255);
+  --muted: oklch(0.95 0.01 240);
+  --muted-foreground: oklch(0.48 0.03 255);
+  --accent: oklch(0.94 0.02 235);
+  --accent-foreground: oklch(0.25 0.03 255);
+  --coral: oklch(0.6 0.2 25);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.87 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.87 0 0);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.9 0.012 245);
+  --input: oklch(0.9 0.012 245);
+  --ring: oklch(0.55 0.15 235);
+  --grid-line: oklch(0.55 0.15 235 / 0.07);
+  --radius: 0.875rem;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.145 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.145 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
-  --ring: oklch(0.439 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: oklch(0.439 0 0);
+  --background: oklch(0.15 0.025 255);
+  --foreground: oklch(0.96 0.01 240);
+  --card: oklch(0.19 0.03 255);
+  --card-foreground: oklch(0.96 0.01 240);
+  --popover: oklch(0.19 0.03 255);
+  --popover-foreground: oklch(0.96 0.01 240);
+  --primary: oklch(0.8 0.13 215);
+  --primary-foreground: oklch(0.15 0.03 255);
+  --secondary: oklch(0.24 0.03 255);
+  --secondary-foreground: oklch(0.96 0.01 240);
+  --muted: oklch(0.24 0.03 255);
+  --muted-foreground: oklch(0.72 0.03 245);
+  --accent: oklch(0.26 0.04 245);
+  --accent-foreground: oklch(0.96 0.01 240);
+  --coral: oklch(0.7 0.17 25);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(1 0 0 / 0.09);
+  --input: oklch(1 0 0 / 0.12);
+  --ring: oklch(0.8 0.13 215);
+  --grid-line: oklch(0.8 0.13 215 / 0.06);
 }
 
 @theme inline {
@@ -90,336 +69,134 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-coral: var(--coral);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
-
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
   * {
     @apply border-border outline-ring/50;
   }
+  a:focus-visible,
+  button:focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-ring;
+  }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
   }
 }
 
+@layer components {
+  /* Griglia tecnica tipo carta millimetrata / PCB. */
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
 
+  .text-gradient {
+    background: linear-gradient(100deg, var(--foreground) 15%, var(--primary) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .surface {
+    @apply rounded-2xl border bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)] dark:shadow-none;
+  }
+
+  .section {
+    @apply mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em] text-primary;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* --- Stampa / "Download PDF" --- */
 @media print {
   @page {
-    margin: 1cm;
-    size: auto;
+    margin: 12mm;
+    size: A4;
   }
 
-  header, footer, .no-print, [data-slot="dialog-overlay"], [data-slot="sheet-overlay"], [data-slot="sheet-content"] {
-    display: none !important;
+  :root,
+  .dark {
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --primary: #0b6aa8;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --muted: #f1f5f9;
+    --muted-foreground: #475569;
+    --accent: #eef6fb;
+    --coral: #d9463b;
+    --border: #e2e8f0;
+    --grid-line: transparent;
   }
 
-  /* Hide actual buttons but keep links styled as buttons */
-  button:not([class*="variant-"]), 
-  button[class*="download-pdf"],
-  .download-pdf-button {
-    display: none !important;
-  }
-  
-  main {
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-  }
-
-  
   * {
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
-  }
-
-  
-  .card, section, article, .avoid-break {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  
-  /* Ensure links are visible and underlined if text */
-  a {
-    text-decoration: none !important; /* Default reset */
-  }
-  
-  a:hover {
-    text-decoration: none !important;
-  }
-  
-  p a {
-    text-decoration: underline !important;
-    text-underline-offset: 2px;
-  }
-
-  /* Fix for Framer Motion and other animations hiding content during print */
-  [style*="opacity: 0"], 
-  [style*="opacity:0"],
-  [style*="transform"],
-  .motion-div,
-  div, section, span, p, h1, h2, h3, h4, h5, h6, li, ul, ol, table, tr, td, th {
-    opacity: 1 !important;
-    transform: none !important;
-    visibility: visible !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-
-  /* Remove transparency from backgrounds */
-  [class*="bg-background/"],
-  [class*="bg-muted/"],
-  [class*="bg-card/"],
-  .backdrop-blur {
-    background-color: var(--background) !important;
-    backdrop-filter: none !important;
-  }
-  
-  /* Ensure card backgrounds are solid */
-  .card, .bg-card, [class*="bg-card"] {
-    background-color: var(--card) !important;
-  }
-
-  /* Ensure text is visible (Default/Light) */
-  body:not(.print-dark) p, 
-  body:not(.print-dark) h1, 
-  body:not(.print-dark) h2, 
-  body:not(.print-dark) h3, 
-  body:not(.print-dark) h4, 
-  body:not(.print-dark) h5, 
-  body:not(.print-dark) h6, 
-  body:not(.print-dark) li, 
-  body:not(.print-dark) td, 
-  body:not(.print-dark) th,
-  body:not(.print-dark) button,
-  body:not(.print-dark) .button,
-  body:not(.print-dark) a,
-  body:not(.print-dark) .badge,
-  body:not(.print-dark) span {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
-    text-shadow: none !important;
-  }
-
-  /* Improve contrast for muted text in light mode */
-  body:not(.print-dark) .text-muted-foreground,
-  body:not(.print-dark) [class*="text-muted-foreground"] {
-    color: #404040 !important; /* Darker gray for better contrast (>7:1) */
-    -webkit-text-fill-color: #404040 !important;
-    opacity: 1 !important;
-  }
-
-  /* Specific fix for Buttons and Badges in Light Mode */
-  
-  /* Outline/Ghost/Secondary/Muted/White buttons - Force Black Text */
-  body:not(.print-dark) .bg-background,
-  body:not(.print-dark) .bg-secondary,
-  body:not(.print-dark) .bg-muted,
-  body:not(.print-dark) .bg-white,
-  body:not(.print-dark) [class*="variant-outline"],
-  body:not(.print-dark) [class*="variant-ghost"],
-  body:not(.print-dark) [class*="variant-secondary"] {
-    color: black !important;
-    -webkit-text-fill-color: black !important;
-  }
-
-  /* Primary Buttons/Badges (Dark Background) - Force White Text */
-  body:not(.print-dark) .bg-primary,
-  body:not(.print-dark) [class*="bg-primary"],
-  body:not(.print-dark) .badge.bg-primary,
-  body:not(.print-dark) button.bg-primary {
-    color: white !important;
-    -webkit-text-fill-color: white !important;
-  }
-  
-  /* Ensure icons in primary buttons are white */
-  body:not(.print-dark) .bg-primary svg,
-  body:not(.print-dark) [class*="bg-primary"] svg {
-    color: white !important;
-    stroke: white !important;
-  }
-
-  /* Ensure icons in outline/secondary buttons are black */
-  body:not(.print-dark) .bg-secondary svg,
-  body:not(.print-dark) [class*="variant-outline"] svg {
-    color: black !important;
-    stroke: black !important;
-  }
-  
-  /* Allow white text on primary background */
-  /* Handled above with more specificity */
-
-  /* Ensure icons in buttons are visible */
-  /* Handled above */
-
-  /* Force images to be visible and correctly sized */
-  img, svg {
-    display: block !important;
-    max-width: 100% !important;
-    break-inside: avoid !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-  }
-
-  /* Force SVGs to be black by default in Light Mode Print */
-  body:not(.print-dark) svg {
-    color: black !important;
-    stroke: black !important;
-  }
-
-  /* Ensure relative containers for absolute images are respected */
-  .relative {
-    position: relative !important;
-  }
-
-  /* --- PRINT OPTIMIZATIONS --- */
-
-  /* Force 3-column layout for key sections to save space */
-  #numeri .grid,
-  #ecosistema .grid,
-  #portfolio .grid {
-    grid-template-columns: repeat(3, 1fr) !important;
-    gap: 1rem !important;
-  }
-
-  /* Compact Card Styling */
-  .card, [class*="border"] {
-    border: 1px solid #e5e5e5 !important;
     box-shadow: none !important;
-    break-inside: avoid !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
   }
 
-  /* Reduce padding inside cards */
-  .card-header, .card-content, .card-footer, .p-6, .p-5 {
-    padding: 0.75rem !important;
+  html,
+  body {
+    background: #ffffff !important;
+    font-size: 11pt;
   }
 
-  /* Scale down large text */
-  .text-4xl, .text-5xl {
-    font-size: 1.75rem !important;
-    line-height: 1.2 !important;
-  }
-  
-  .text-3xl {
-    font-size: 1.5rem !important;
-  }
-
-  /* Hide decorative blobs and gradients to clean up the look */
-  .absolute[class*="bg-primary/"],
-  .absolute[class*="bg-purple-"],
-  .absolute[class*="bg-blue-"],
-  [class*="bg-gradient-"] {
+  .no-print {
     display: none !important;
   }
-  
-  /* Reset background for readability and handle overflow (Light Mode Default) */
-  body:not(.print-dark),
-  body:not(.print-dark) .min-h-screen {
-    font-size: 12pt;
-    line-height: 1.5;
-    color: black !important;
-    background: white !important;
-    overflow: visible !important;
-    height: auto !important;
-  }
 
-  /* Force light mode variables for printing to ensure contrast (Light Mode Default) */
-  html:not(.print-dark) :root,
-  html:not(.print-dark) .dark {
-    --background: #ffffff !important;
-    --foreground: #000000 !important;
-    --primary: #000000 !important;
-    --primary-foreground: #ffffff !important;
-    --muted-foreground: #666666 !important;
-    --card: #ffffff !important;
-    --card-foreground: #000000 !important;
-    --border: #e5e5e5 !important;
-  }
-
-  /* DARK MODE PRINT CONFIGURATION */
-  
-  /* Dark Mode Background & Text */
-  body.print-dark,
-  body.print-dark .min-h-screen {
-    font-size: 12pt;
-    line-height: 1.5;
-    color: white !important;
-    background: #09090b !important;
-    overflow: visible !important;
-    height: auto !important;
-  }
-
-  /* Dark Mode Variables */
-  html.print-dark .dark,
-  html.print-dark :root {
-    --background: #09090b !important;
-    --foreground: #ffffff !important;
-    --primary: #ffffff !important;
-    --primary-foreground: #000000 !important;
-    --muted-foreground: #d4d4d8 !important; /* Lighter gray for dark mode contrast */
-    --card: #18181b !important;
-    --card-foreground: #ffffff !important;
-    --border: #27272a !important;
-  }
-  
-  /* Ensure text is white in dark mode print */
-  body.print-dark p, 
-  body.print-dark h1, 
-  body.print-dark h2, 
-  body.print-dark h3, 
-  body.print-dark h4, 
-  body.print-dark h5, 
-  body.print-dark h6, 
-  body.print-dark li, 
-  body.print-dark td, 
-  body.print-dark th {
-    color: white !important;
-    -webkit-text-fill-color: white !important;
-    text-shadow: 0 1px 2px rgba(0,0,0,0.5) !important; /* Improve readability on dark bg */
-  }
-
-  /* Ensure muted text is readable in dark mode */
-  body.print-dark .text-muted-foreground,
-  body.print-dark [class*="text-muted-foreground"] {
-    color: #d4d4d8 !important; /* Light gray */
-    -webkit-text-fill-color: #d4d4d8 !important;
+  /* Le animazioni di ingresso non devono lasciare contenuti invisibili. */
+  [style*="opacity"],
+  [style*="transform"] {
     opacity: 1 !important;
+    transform: none !important;
   }
-  
-  /* Ensure cards in dark mode have solid background */
-  body.print-dark .card,
-  body.print-dark [class*="bg-card"] {
-    background-color: #18181b !important;
-    border: 1px solid #27272a !important;
+
+  section,
+  .avoid-break {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  main {
+    padding-top: 0 !important;
   }
 }

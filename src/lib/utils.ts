@@ -12,9 +12,26 @@ export function getAssetPath(path: string) {
   return `${prefix}${cleanPath}`;
 }
 
-// Formatta i numeri in formato compatto (es. 1.2M, 34k).
-export function formatNumber(num: number): string {
-  if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
-  if (num >= 1000) return (num / 1000).toFixed(1) + "k";
-  return num.toString();
+const localeOf = (lang: string) => (lang === "it" ? "it-IT" : "en-US");
+
+// Formato compatto (es. 34.5k, 20.9M; in italiano 34,5k, 20,9M).
+export function formatNumber(num: number, lang = "en"): string {
+  const compact = (value: number, suffix: string) =>
+    new Intl.NumberFormat(localeOf(lang), { maximumFractionDigits: 1 }).format(value) + suffix;
+  if (num >= 1_000_000) return compact(num / 1_000_000, "M");
+  if (num >= 1000) return compact(num / 1000, "k");
+  return new Intl.NumberFormat(localeOf(lang)).format(num);
+}
+
+export function formatDate(iso: string, lang = "en"): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(localeOf(lang), {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+// Sostituisce i segnaposto {chiave} nelle stringhe tradotte.
+export function fill(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (_, key) => String(values[key] ?? `{${key}}`));
 }

@@ -6,7 +6,7 @@ export const socials: Record<string, SocialStats> = {
   "instagram": {
     "label": "Instagram",
     "url": "https://instagram.com/ingeimaks",
-    "followers": 27700
+    "followers": 27530
   },
   "facebook": {
     "label": "Facebook",
@@ -16,7 +16,7 @@ export const socials: Record<string, SocialStats> = {
   "telegram": {
     "label": "Telegram",
     "url": "https://t.me/ingeimaks",
-    "subscribers": 3494
+    "subscribers": 3454
   },
   "tiktok": {
     "label": "TikTok",
