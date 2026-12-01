@@ -11,12 +11,12 @@ export const socials: Record<string, SocialStats> = {
   "facebook": {
     "label": "Facebook",
     "url": "https://facebook.com/ingeimaks",
-    "followers": 25802
+    "followers": 25920
   },
   "telegram": {
     "label": "Telegram",
     "url": "https://t.me/ingeimaks",
-    "subscribers": 3448
+    "subscribers": 3476
   },
   "tiktok": {
     "label": "TikTok",
